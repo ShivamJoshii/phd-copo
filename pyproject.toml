@@ -12,7 +12,7 @@ authors = [{ name = "Codex" }]
 dependencies = []
 
 [project.optional-dependencies]
-ui = ["streamlit>=1.30"]
+ui = ["streamlit>=1.36", "openpyxl>=3.1", "reportlab>=4.0"]
 nlp = ["sentence-transformers>=2.6", "transformers>=4.40", "torch>=2.1"]
 
 [project.scripts]

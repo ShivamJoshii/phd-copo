@@ -2183,8 +2183,7 @@ def _history_tab() -> None:
         )
 
 
-def main() -> None:
-    st.set_page_config(page_title="CO-PO Mapper + Attainment UI", layout="wide")
+def _research_tools_page() -> None:
     st.title("CO-PO Mapping & Attainment Workbench")
     st.caption(
         "Walk left → right: Mapping → Course attainment → Semester roll-up → Program roll-up. "
@@ -2213,6 +2212,19 @@ def main() -> None:
         _history_tab()
     with tab_calib:
         _calibration_tab()
+
+
+def main() -> None:
+    st.set_page_config(page_title="OBE Attainment Checker", layout="wide")
+    from checker_page import render as _checker_page
+
+    page = st.navigation(
+        [
+            st.Page(_checker_page, title="Attainment Checker", url_path="checker", default=True),
+            st.Page(_research_tools_page, title="Research tools", url_path="research-tools"),
+        ]
+    )
+    page.run()
 
 
 if __name__ == "__main__":

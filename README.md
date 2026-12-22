@@ -2,6 +2,49 @@
 
 This repository contains a practical baseline implementation of the **CO-PO pairwise mapping framework** for Outcome-Based Education (OBE).
 
+## OBE Attainment Checker (landing page of the app)
+
+`streamlit run streamlit_app.py` now opens the **Attainment Checker**. The
+earlier tabs (mapping, course attainment, semester, program, CQI history,
+calibration) are on the second page, **Research tools**.
+
+The checker takes one semester sheet and works at course level:
+
+1. **Set rules** - programme, target level (default 2.0 on the 0-3 scale), pass
+   mark, and the weights: Theory 30 / 70, Practical 50 / 50 (internal /
+   external), Direct 80 / Indirect 20. Upload the semester sheet here; it is
+   checked before anything is calculated.
+2. **Results** - PO attainment and course attainment graphs with the target
+   line, plus the course-wise table.
+3. **Gaps and report** - every course or PO below target with the input that
+   pulled it down and a suggested action; exports the SAR tables (Excel) and a
+   PDF report.
+
+Formulas (`copo_mapper/semester_checker.py`):
+
+```
+Direct = Internal x w_internal + External x w_external      (by course type)
+Course = Direct x w_direct + Indirect x w_indirect
+PO     = sum(strength x Course) / sum(strength)             (courses mapped to the PO)
+```
+
+`strength` is the course's average CO-PO correlation for that PO (mean of the
+non-blank CO strengths in the column). A value counts as attained when, rounded
+to two decimals, it is at or above the target.
+
+**Semester sheet.** An Excel workbook with two sheets, or the same two tables
+as CSV files:
+
+- `Courses`, one row per course: `Subject code, Type, Student count, Internal
+  average, External average, Indirect average` (averages on the 0-3 scale).
+- `Mapping`, one row per CO: `Subject code, CO, PO1 ... PO12` (strength 1, 2 or
+  3; blank = no correlation; PSO columns are accepted).
+
+`examples/semester_sheet_template.xlsx` is the blank template and
+`examples/semester_sheet_sample.xlsx` a filled sample (also in the app as
+*Blank template* and *Use sample data*). Exports are built in
+`copo_mapper/checker_report.py`. Rules are kept for the browser session only.
+
 ## What it does
 
 Given a list of Course Outcomes (COs) and Program Outcomes (POs), the system:
